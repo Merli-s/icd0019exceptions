@@ -4,8 +4,19 @@ package exceptions.basic;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class MinimumElementTests {
+
+    @Test
+    public void throwsWhenEmptyorNull() {
+
+        assertThrows(IllegalArgumentException.class,
+                () -> Code.minimumElement(new int[] {}));
+        assertThrows(IllegalArgumentException.class,
+                () -> Code.minimumElement(null));
+
+    }
 
     @Test
     public void findsMinimumFromArrayOfNumbers() {
